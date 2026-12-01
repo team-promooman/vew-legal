@@ -316,13 +316,16 @@
   .langs span + span { animation-delay: -3s; }
   @keyframes swap { 0%, 42% { opacity: 1; translate: 0 0; } 50%, 92% { opacity: 0; translate: 0 -18px; } 100% { opacity: 1; translate: 0 0; } }
 
-  /* The city screen, rising out of its tile. */
-  .tile.city { flex-direction: row; gap: 32px; padding-bottom: 0; align-items: stretch; }
-  .tile.city .copy { flex: 1; align-self: center; padding-bottom: clamp(28px, 3.4vw, 44px); }
-  .tile.city .peek { flex: none; width: clamp(220px, 24vw, 300px); height: 360px; overflow: hidden; align-self: flex-end; }
-  .tile.city .phone { --w: clamp(220px, 24vw, 300px); translate: 0 60px; transition: translate 1.2s var(--ease); }
-  .tile.city.seen .phone { translate: 0 0; }
-  @media (max-width: 680px) { .tile.city { flex-direction: column; } .tile.city .peek { align-self: center; height: 300px; } }
+  /* The city screen, whole. It used to rise out of the tile's lower edge,
+     cut at 360px, which hid the very list of cities the tile is about; on
+     1 December 2026 the owner asked for the cities to show. So the phone is
+     shown entire, smaller, and fades up instead of sliding past the edge. */
+  .tile.city { flex-direction: row; gap: 32px; align-items: center; }
+  .tile.city .copy { flex: 1; align-self: center; }
+  .tile.city .peek { flex: none; align-self: center; }
+  .tile.city .phone { --w: clamp(200px, 18vw, 250px); opacity: 0; translate: 0 24px; transition: opacity 1.2s var(--ease), translate 1.2s var(--ease); }
+  .tile.city.seen .phone { opacity: 1; translate: 0 0; }
+  @media (max-width: 680px) { .tile.city { flex-direction: column; } }
 
   .nolist { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
   .nolist li { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 500; }
@@ -561,6 +564,7 @@
   .reveal.seen { opacity: 1; translate: 0 0; }
   .grid .reveal:nth-child(2n) { transition-delay: .08s; }
   .no-js .reveal { opacity: 1; translate: 0 0; }
+  .no-js .tile.city .phone { opacity: 1; translate: 0 0; }
   .no-js .call h2 em::after { transform: scaleX(1); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -573,7 +577,7 @@
     .call h2 em::after { transform: none; }
     .spot-art .pin, .spot-art .cl, .spot-art .tl, .spot-art .sheet { opacity: 1 !important; transform: none !important; }
     .langs span + span { display: none; }
-    .tile.city .phone { translate: 0 0; }
+    .tile.city .phone { opacity: 1; translate: 0 0; }
     .gallery { height: auto; padding-block: 96px; }
     .gallery .sticky { position: static; height: auto; }
     .gallery .scroller { overflow-x: auto; }
