@@ -185,21 +185,24 @@
      left, "details" on the right with its chevron pointing right. The page was
      drawing it mirrored in Arabic until the owner had it match (1 December 2026). */
   .mock .bs { direction: ltr; display: flex; justify-content: center; gap: 6cqw; padding: 5cqw 0 7cqw; }
-  .mock .b { display: grid; justify-items: center; gap: 1.6cqw; font-size: 3.2cqw; font-weight: 700; }
-  .mock .b i { width: 14cqw; height: 14cqw; border-radius: 50%; background: var(--white); border: .9cqw solid; display: grid; place-items: center; box-shadow: 0 1.5cqw 3cqw rgba(0, 61, 59, .12); }
-  .mock .b .icon { width: 6cqw; height: 6cqw; }
+  .mock .act { display: grid; justify-items: center; gap: 1.6cqw; font-size: 3.2cqw; font-weight: 700; }
+  .mock .act i { width: 14cqw; height: 14cqw; border-radius: 50%; background: var(--white); border: .9cqw solid; display: grid; place-items: center; box-shadow: 0 1.5cqw 3cqw rgba(0, 61, 59, .12); }
+  .mock .act .icon { width: 6cqw; height: 6cqw; }
   .mock .no i { border-color: #EBC4CA; color: var(--coral); }
   .mock .fav i { width: 16cqw; height: 16cqw; border-color: var(--sand); color: var(--petrol-deep); }
   .mock .go i { border-color: #BED7CF; color: var(--petrol); }
   .mock .go .icon { transform: scaleX(-1); }
   .stage .center { z-index: 3; transform: translateY(calc(var(--p) * -40px)); }
   .stage .side { --w: clamp(190px, 20vw, 276px); top: 56px; z-index: 2; filter: saturate(.92); }
-  /* 90%, not the earlier 62%: at 62 the middle phone covered the offer card's
-     nearest button and the end of its title. 90 clears both from the first
-     frame (p = 0) at every width above the phone layout, measured at 760, 900,
-     1280 and 1920. Under 720px the phones keep their own, closer fan below. */
-  .stage .a { transform: translateX(calc(-90% - var(--p) * 22%)) rotate(calc(-6deg - var(--p) * 4deg)); }
-  .stage .b { transform: translateX(calc(90% + var(--p) * 22%)) rotate(calc(6deg + var(--p) * 4deg)); }
+  /* The side phones are matched as .phone.a and .phone.b, never as bare .a
+     and .b: the offer card's buttons once carried the class b, so this rule
+     moved and tilted each button on its own (fixed 2 December 2026; the
+     buttons are .act now). 100%, so the middle phone covers neither the card's
+     nearest button nor its title once the buttons are in view, in either
+     language, measured from 760 to 1920px wide. Under 720px the phones keep
+     their own, closer fan below. */
+  .stage .phone.a { transform: translateX(calc(-100% - var(--p) * 22%)) rotate(calc(-6deg - var(--p) * 4deg)); }
+  .stage .phone.b { transform: translateX(calc(100% + var(--p) * 22%)) rotate(calc(6deg + var(--p) * 4deg)); }
   .stage .tag {
     position: absolute; z-index: 4; top: 18%; inset-inline-start: calc(50% + clamp(90px, 10vw, 140px));
     background: var(--coral); color: var(--white); border-radius: 0 0 18px 18px; padding: 12px 16px 10px;
@@ -213,8 +216,8 @@
     .stage { height: 560px; }
     .stage .phone { --w: 236px; }
     .stage .side { --w: 200px; top: 48px; }
-    .stage .a { transform: translateX(calc(-46% - var(--p) * 10%)) rotate(-7deg); }
-    .stage .b { transform: translateX(calc(46% + var(--p) * 10%)) rotate(7deg); }
+    .stage .phone.a { transform: translateX(calc(-46% - var(--p) * 10%)) rotate(-7deg); }
+    .stage .phone.b { transform: translateX(calc(46% + var(--p) * 10%)) rotate(7deg); }
     .stage .tag { inset-inline-start: auto; inset-inline-end: 6%; top: 10%; }
   }
 
@@ -624,7 +627,7 @@
           <div class="tg"><b>%</b><small>خصم</small></div>
           <div class="ov"><b>برجر لحم مزدوج بالجبن</b><span>لفترة محدودة</span></div>
         </div>
-        <div class="bs"><div class="b no"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>غير مهتم</span></div><div class="b fav"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></i><span>المفضلة</span></div><div class="b go"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></i><span>تفاصيل</span></div></div>
+        <div class="bs"><div class="act no"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>غير مهتم</span></div><div class="act fav"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></i><span>المفضلة</span></div><div class="act go"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></i><span>تفاصيل</span></div></div>
       </div></div>
       <div class="phone center"><div class="screen mock homemock" aria-hidden="true">
         <div class="bg" style="background-image:var(--section-0)"></div>
@@ -653,7 +656,7 @@
           <div class="tg"><b>%</b><small>خصم</small></div>
           <div class="ov"><b>برجر لحم مزدوج بالجبن</b><span>لفترة محدودة</span></div>
         </div>
-        <div class="bs"><div class="b no"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>غير مهتم</span></div><div class="b fav"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></i><span>المفضلة</span></div><div class="b go"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></i><span>تفاصيل</span></div></div>
+        <div class="bs"><div class="act no"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></i><span>غير مهتم</span></div><div class="act fav"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></i><span>المفضلة</span></div><div class="act go"><i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></i><span>تفاصيل</span></div></div>
       </div></div></div>
         </article>
         <article class="tile sand w2 reveal">
