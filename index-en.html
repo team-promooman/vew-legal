@@ -462,6 +462,10 @@
   /* Where the columns narrow, a line stops 20px short of its column, so two
      lines side by side are kept clearly further apart than two words. */
   @media (max-width: 1100px) { .kind-list p { max-width: calc(100% - 20px); } }
+  /* On the narrowest phones that 20px would split a tight phrase («بين
+     المشترين», "An extra item with"), so there a line takes its whole
+     column and the column gap alone keeps neighbours apart. */
+  @media (max-width: 359px) { .kind-list p { max-width: 100%; } }
   /* Two to a row on a phone, each row staggered as .gains is: 0, then .08s. */
   @media (max-width: 760px) {
     .kind-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -987,7 +991,7 @@
           <div class="art" aria-hidden="true"><div class="langs"><span lang="ar">عربي</span><span lang="en">English</span></div></div>
         </article>
         <article class="tile city w6 reveal">
-          <div class="copy"><h3>Pick your city and browse only what is near you</h3><p>no deals from a city you will never visit.</p></div>
+          <div class="copy"><h3>Pick your city and browse only what is near you</h3><p>No deals from a city you will never visit.</p></div>
           <div class="peek" aria-hidden="true"><div class="phone "><div class="screen" style="background-image:var(--shot-city)"></div></div></div>
         </article>
       </div>
@@ -1179,9 +1183,20 @@
   // The row of kinds: a band's word wider than its band, in a font that sets
   // it wider than the build allowed for, is set smaller to fit, as the app's
   // adjustsFontSizeToFit does, never under the app's floor. A word that fits
-  // keeps the size the build gave it, as it does with no script.
+  // keeps the size the build gave it, as it does with no script. Where the
+  // browser will not set a word that small (a minimum font size, which some
+  // people with low vision use), the word is narrowed to its band instead,
+  // and narrowed again whenever the medals change size.
+  var words = document.querySelectorAll('.kd b');
+  var narrow = function (b) {
+    b.style.transform = '';
+    var text = document.createRange();
+    text.selectNodeContents(b);
+    var ink = text.getBoundingClientRect().width, room = b.clientWidth;
+    if (ink > room) b.style.transform = 'scaleX(' + (room / ink * 0.99).toFixed(3) + ')';
+  };
   if (document.fonts) document.fonts.ready.then(function () {
-    document.querySelectorAll('.kd b').forEach(function (b) {
+    words.forEach(function (b) {
       var text = document.createRange();
       text.selectNodeContents(b);
       for (var i = 0; i < 4; i++) {
@@ -1189,6 +1204,13 @@
         if (ink <= room || size <= 11.2) break;
         b.style.fontSize = Math.max(11.2, size * room / ink * 0.99).toFixed(2) + 'em';
       }
+      narrow(b);
+    });
+    var queued = false;
+    addEventListener('resize', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; words.forEach(narrow); });
     });
   });
 
